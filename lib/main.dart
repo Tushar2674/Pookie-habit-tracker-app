@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 
 import 'alarm_page.dart';
+import 'content.dart';
+import 'daily_page.dart';
 import 'eye_page.dart';
 import 'home_page.dart';
 import 'insights_page.dart';
 import 'notifier.dart';
+import 'reminder_page.dart';
 import 'sleep_page.dart';
 import 'state.dart';
 import 'steps.dart';
@@ -26,6 +29,10 @@ void handlePayload(AppState s, String? payload) {
     });
   } else if (payload == 'eye') {
     nav.push(MaterialPageRoute<void>(builder: (_) => EyePage(s: s)));
+  } else if (payload == 'water') {
+    nav.push(MaterialPageRoute<void>(builder: (_) => ReminderPage(s: s, water: true)));
+  } else if (payload == 'bed') {
+    nav.push(MaterialPageRoute<void>(builder: (_) => ReminderPage(s: s, water: false)));
   }
 }
 
@@ -33,6 +40,7 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final state = AppState();
   await state.load();
+  await ContentService.load();
   await Notifier.init((p) => handlePayload(state, p));
   final launch = await Notifier.launchPayload();
   runApp(PookieApp(state: state, launchPayload: launch));
@@ -67,10 +75,21 @@ class Shell extends StatefulWidget {
 class _ShellState extends State<Shell> {
   int _index = 0;
 
+  void _onContent() {
+    if (mounted) setState(() {});
+  }
+
   @override
   void initState() {
     super.initState();
+    ContentService.changed.addListener(_onContent);
     WidgetsBinding.instance.addPostFrameCallback((_) => _startup());
+  }
+
+  @override
+  void dispose() {
+    ContentService.changed.removeListener(_onContent);
+    super.dispose();
   }
 
   Future<void> _startup() async {
@@ -87,6 +106,8 @@ class _ShellState extends State<Shell> {
       await StepService.start(s, ask: false);
     }
     await Notifier.rescheduleAll(s);
+    // fetch fresh daily quote and words (silently ignored when offline)
+    await ContentService.refreshOnline();
   }
 
   @override
@@ -96,6 +117,7 @@ class _ShellState extends State<Shell> {
       HomePage(s: s, goTo: (i) => setState(() => _index = i)),
       WaterPage(s: s),
       SleepPage(s: s),
+      DailyPage(s: s),
       InsightsPage(s: s),
     ];
     return Scaffold(
@@ -107,6 +129,7 @@ class _ShellState extends State<Shell> {
           NavigationDestination(icon: Icon(Icons.home_rounded), label: 'Home'),
           NavigationDestination(icon: Icon(Icons.water_drop_rounded), label: 'Water'),
           NavigationDestination(icon: Icon(Icons.bedtime_rounded), label: 'Sleep'),
+          NavigationDestination(icon: Icon(Icons.auto_awesome_rounded), label: 'Daily'),
           NavigationDestination(icon: Icon(Icons.insights_rounded), label: 'Insights'),
         ],
       ),

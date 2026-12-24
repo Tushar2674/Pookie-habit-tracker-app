@@ -111,6 +111,19 @@ class _SettingsPageState extends State<SettingsPage> {
                 ],
               ),
               const SizedBox(height: 8),
+              SizedBox(
+                width: double.infinity,
+                child: OutlinedButton(
+                  onPressed: () {
+                    Notifier.testAlarmIn(s);
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(content: Text('Lock your phone now. The alarm rings in 10 seconds.')),
+                    );
+                  },
+                  child: const Text('Ring the real alarm in 10 seconds'),
+                ),
+              ),
+              const SizedBox(height: 8),
               const Text(
                 'Tips: keep your media volume up (the voice uses it). In phone Settings, set this app\'s '
                 'battery use to "Unrestricted" so the alarm is never delayed.',
@@ -121,14 +134,17 @@ class _SettingsPageState extends State<SettingsPage> {
               _timeRow('From', s.waterStart, (m) => _set(() => s.waterStart = m)),
               _timeRow('Until', s.waterEnd, (m) => _set(() => s.waterEnd = m)),
               _chips('Every', const [60, 90, 120, 180], s.waterEvery, (v) => _set(() => s.waterEvery = v)),
+              _testBtn('Test water reminder', 'water'),
               _section('Eye breaks 👀'),
               _switch('Remind me to rest my eyes', s.eyeOn, (v) => _set(() => s.eyeOn = v)),
               _timeRow('From', s.eyeStart, (m) => _set(() => s.eyeStart = m)),
               _timeRow('Until', s.eyeEnd, (m) => _set(() => s.eyeEnd = m)),
               _chips('Every', const [30, 45, 60, 90], s.eyeEvery, (v) => _set(() => s.eyeEvery = v)),
               _switch('Voice guide during eye exercise', s.voiceGuide, (v) => s.change(() => s.voiceGuide = v)),
+              _testBtn('Test eye reminder', 'eye'),
               _section('Bedtime 🌙'),
               _switch('Wind-down reminder', s.bedOn, (v) => _set(() => s.bedOn = v)),
+              _testBtn('Test bedtime reminder', 'bed'),
               Text(
                 'Reminds you ${s.bedLead} minutes before your usual bedtime (${fmtTime(s.bedMin)}). '
                 'It follows the bedtime you log on the Sleep tab.',
@@ -159,6 +175,15 @@ class _SettingsPageState extends State<SettingsPage> {
       ),
     );
   }
+
+  Widget _testBtn(String label, String kind) => Align(
+        alignment: Alignment.centerLeft,
+        child: TextButton.icon(
+          onPressed: () => Notifier.testNow(s, kind),
+          icon: const Icon(Icons.notifications_active_rounded, size: 18),
+          label: Text(label),
+        ),
+      );
 
   Widget _section(String t) => Padding(
         padding: const EdgeInsets.only(top: 26, bottom: 10),

@@ -81,6 +81,8 @@ class AppState extends ChangeNotifier {
   final Map<String, int> steps = {};
   final Map<String, int> eyeBreaks = {};
   final Map<String, SleepEntry> sleep = {};
+  final Map<String, int> mood = {}; // 1..5
+  final Map<String, String> gratitude = {};
 
   SharedPreferences? _prefs;
   Timer? _saveTimer;
@@ -121,6 +123,8 @@ class AppState extends ChangeNotifier {
         (m['water'] as Map?)?.forEach((k, v) => water[k as String] = (v as num).toInt());
         (m['steps'] as Map?)?.forEach((k, v) => steps[k as String] = (v as num).toInt());
         (m['eyeBreaks'] as Map?)?.forEach((k, v) => eyeBreaks[k as String] = (v as num).toInt());
+        (m['mood'] as Map?)?.forEach((k, v) => mood[k as String] = (v as num).toInt());
+        (m['gratitude'] as Map?)?.forEach((k, v) => gratitude[k as String] = v.toString());
         (m['sleep'] as Map?)?.forEach(
             (k, v) => sleep[k as String] = SleepEntry.fromJson(Map<String, dynamic>.from(v as Map)));
       } catch (_) {
@@ -163,6 +167,8 @@ class AppState extends ChangeNotifier {
         'water': water,
         'steps': steps,
         'eyeBreaks': eyeBreaks,
+        'mood': mood,
+        'gratitude': gratitude,
         'sleep': sleep.map((k, v) => MapEntry(k, v.toJson())),
       }),
     );
@@ -185,6 +191,22 @@ class AppState extends ChangeNotifier {
   void addEyeBreak() {
     final k = dateKey(today());
     change(() => eyeBreaks[k] = (eyeBreaks[k] ?? 0) + 1);
+  }
+
+  void setMood(int value) {
+    final k = dateKey(today());
+    change(() => mood[k] = value);
+  }
+
+  void setGratitude(String text) {
+    final k = dateKey(today());
+    change(() {
+      if (text.trim().isEmpty) {
+        gratitude.remove(k);
+      } else {
+        gratitude[k] = text;
+      }
+    });
   }
 
   void setSleep(String key, SleepEntry e) {
@@ -243,7 +265,11 @@ class AppState extends ChangeNotifier {
   int percent(String k) => ((waterP(k) + sleepP(k) + stepsP(k) + eyeP(k)) / 4 * 100).round();
 
   bool active(String k) =>
-      (water[k] ?? 0) > 0 || sleep.containsKey(k) || (steps[k] ?? 0) > 0 || (eyeBreaks[k] ?? 0) > 0;
+      (water[k] ?? 0) > 0 ||
+      sleep.containsKey(k) ||
+      (steps[k] ?? 0) > 0 ||
+      (eyeBreaks[k] ?? 0) > 0 ||
+      mood.containsKey(k);
 
   int get streak {
     var d = today();
@@ -256,17 +282,18 @@ class AppState extends ChangeNotifier {
     return c;
   }
 
-  Set<String> get _activeKeys => {
+  Set<String> get activeKeys => {
         ...water.keys.where((k) => (water[k] ?? 0) > 0),
         ...sleep.keys,
         ...steps.keys.where((k) => (steps[k] ?? 0) > 0),
         ...eyeBreaks.keys.where((k) => (eyeBreaks[k] ?? 0) > 0),
+        ...mood.keys,
       };
 
-  int get totalActiveDays => _activeKeys.length;
+  int get totalActiveDays => activeKeys.length;
 
   int get bestStreak {
-    final keys = _activeKeys;
+    final keys = activeKeys;
     if (keys.isEmpty) return 0;
     final sorted = keys.toList()..sort();
     var d = DateTime.parse(sorted.first);

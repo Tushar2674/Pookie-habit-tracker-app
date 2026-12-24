@@ -1,0 +1,216 @@
+{
+  "updated": "2026-12-24",
+  "pool": [
+    {
+      "theme": "AI & Tech",
+      "quote": {
+        "en": "Curiosity is the engine of every great invention. Keep asking why.",
+        "hi": "जिज्ञासा हर महान आविष्कार का इंजन है। क्यों पूछना कभी मत छोड़ो।"
+      },
+      "english": [
+        {"w": "Curiosity", "m": "A strong desire to learn or know something", "ex": "Curiosity drives people to build smarter machines."},
+        {"w": "Adapt", "m": "To change yourself to fit new situations", "ex": "Those who adapt quickly thrive in the age of AI."},
+        {"w": "Insight", "m": "A deep and clear understanding of something", "ex": "Data gives numbers, but you give it insight."},
+        {"w": "Pioneer", "m": "A person who leads the way into new areas", "ex": "Be a pioneer, not a follower."},
+        {"w": "Persistence", "m": "Continuing to try even when it is hard", "ex": "Debugging teaches persistence."}
+      ],
+      "hindi": [
+        {"w": "जिज्ञासा", "r": "jigyasa", "m": "curiosity, eagerness to know", "ex": "जिज्ञासा ही सीखने की पहली सीढ़ी है।"},
+        {"w": "नवाचार", "r": "navachar", "m": "innovation", "ex": "नवाचार से दुनिया बदलती है।"},
+        {"w": "धैर्य", "r": "dhairya", "m": "patience", "ex": "कोड ठीक करते समय धैर्य रखना पड़ता है।"},
+        {"w": "लगन", "r": "lagan", "m": "dedication, deep interest in work", "ex": "लगन हो तो कोई भी तकनीक सीखी जा सकती है।"},
+        {"w": "दूरदर्शी", "r": "durdarshi", "m": "far-sighted, visionary", "ex": "दूरदर्शी लोग आने वाले कल की तैयारी आज करते हैं।"}
+      ]
+    },
+    {
+      "theme": "Computer Science",
+      "quote": {
+        "en": "A great programmer is not the one who never fails, but the one who debugs and moves on.",
+        "hi": "महान प्रोग्रामर वह नहीं जो कभी असफल नहीं होता, बल्कि वह है जो गलती सुधारकर आगे बढ़ता है।"
+      },
+      "english": [
+        {"w": "Algorithm", "m": "A step-by-step method to solve a problem", "ex": "Your daily routine is an algorithm for success."},
+        {"w": "Iterate", "m": "To repeat and improve step by step", "ex": "Great apps are built by iterating, not by waiting for perfect."},
+        {"w": "Resilient", "m": "Able to recover quickly from difficulties", "ex": "A resilient developer fixes the bug and moves on."},
+        {"w": "Logic", "m": "Clear and sensible reasoning", "ex": "When emotions are loud, let logic speak."},
+        {"w": "Optimize", "m": "To make something as good as it can be", "ex": "Optimize your day, not just your code."}
+      ],
+      "hindi": [
+        {"w": "तर्क", "r": "tark", "m": "logic, reasoning", "ex": "अच्छे तर्क से हर समस्या सुलझ जाती है।"},
+        {"w": "अभ्यास", "r": "abhyas", "m": "practice", "ex": "रोज़ का अभ्यास तुम्हें माहिर बनाता है।"},
+        {"w": "समाधान", "r": "samadhan", "m": "solution", "ex": "समस्या से डरो मत, समाधान ढूँढो।"},
+        {"w": "सुधार", "r": "sudhar", "m": "improvement", "ex": "हर दिन थोड़ा सुधार ही सफलता का राज़ है।"},
+        {"w": "कौशल", "r": "kaushal", "m": "skill", "ex": "कौशल मेहनत से बनता है, जन्म से नहीं।"}
+      ]
+    },
+    {
+      "theme": "Lifestyle",
+      "quote": {
+        "en": "A calm morning builds a powerful day.",
+        "hi": "शांत सुबह एक शक्तिशाली दिन की नींव रखती है।"
+      },
+      "english": [
+        {"w": "Mindful", "m": "Fully aware of the present moment", "ex": "Eat, walk and work in a mindful way."},
+        {"w": "Balance", "m": "A steady state where everything gets its share", "ex": "Balance work with rest and you will last longer."},
+        {"w": "Routine", "m": "A regular set of actions you repeat", "ex": "A good routine removes daily stress."},
+        {"w": "Gratitude", "m": "Thankfulness for what you have", "ex": "Gratitude turns enough into plenty."},
+        {"w": "Serene", "m": "Calm and peaceful", "ex": "Start the morning in a serene mood."}
+      ],
+      "hindi": [
+        {"w": "संतुलन", "r": "santulan", "m": "balance", "ex": "काम और आराम में संतुलन ज़रूरी है।"},
+        {"w": "शांति", "r": "shanti", "m": "peace", "ex": "सुबह की शांति मन को ताज़ा कर देती है।"},
+        {"w": "कृतज्ञता", "r": "kritagyata", "m": "gratitude", "ex": "कृतज्ञता से मन खुश रहता है।"},
+        {"w": "दिनचर्या", "r": "dincharya", "m": "daily routine", "ex": "अच्छी दिनचर्या अच्छे जीवन की नींव है।"},
+        {"w": "सादगी", "r": "saadgi", "m": "simplicity", "ex": "सादगी में ही असली सुंदरता है।"}
+      ]
+    },
+    {
+      "theme": "Gen Z Energy",
+      "quote": {
+        "en": "Be so real that fake people cannot stand next to you, and so kind that real people stay.",
+        "hi": "इतने सच्चे बनो कि दिखावा करने वाले टिक न पाएँ, और इतने अच्छे कि अपने लोग साथ रहें।"
+      },
+      "english": [
+        {"w": "Authentic", "m": "True to yourself, not fake", "ex": "Be authentic and the right people will find you."},
+        {"w": "Vibe", "m": "The mood or feeling you give off", "ex": "Protect your vibe and surround yourself with good people."},
+        {"w": "Glow-up", "m": "A big positive change in how you look or feel", "ex": "His glow-up came from sleep, workouts and focus."},
+        {"w": "Main character energy", "m": "The confidence of someone who owns their own story", "ex": "Walk into the room with main character energy."},
+        {"w": "Hustle", "m": "To work hard and keep pushing forward", "ex": "Hustle quietly and let your results make the noise."}
+      ],
+      "hindi": [
+        {"w": "बिंदास", "r": "bindaas", "m": "carefree and confident", "ex": "वह बिंदास होकर अपनी बात रखता है।"},
+        {"w": "जज़्बा", "r": "jazba", "m": "passion, spirit", "ex": "जज़्बा हो तो कुछ भी मुमकिन है।"},
+        {"w": "हौसला", "r": "hausla", "m": "courage, morale", "ex": "हौसला बुलंद रखो, मंज़िल मिलेगी।"},
+        {"w": "अंदाज़", "r": "andaaz", "m": "style, way of doing things", "ex": "तुम्हारा अपना अंदाज़ ही तुम्हारी पहचान है।"},
+        {"w": "जुनून", "r": "junoon", "m": "intense passion", "ex": "जुनून के बिना बड़े सपने पूरे नहीं होते।"}
+      ]
+    },
+    {
+      "theme": "Workout",
+      "quote": {
+        "en": "Your body can do it. It is your mind you have to convince.",
+        "hi": "तुम्हारा शरीर कर सकता है। बस अपने मन को मनाना है।"
+      },
+      "english": [
+        {"w": "Stamina", "m": "The strength to keep going for a long time", "ex": "Daily runs build stamina."},
+        {"w": "Discipline", "m": "Doing what must be done, even when you do not feel like it", "ex": "Discipline beats motivation on lazy days."},
+        {"w": "Endure", "m": "To keep going through pain or difficulty", "ex": "Champions endure the last, hardest set."},
+        {"w": "Consistency", "m": "Doing the same good thing again and again", "ex": "Consistency builds the body that talent cannot."},
+        {"w": "Strength", "m": "The power of body or mind", "ex": "Strength grows where comfort ends."}
+      ],
+      "hindi": [
+        {"w": "ताक़त", "r": "taqat", "m": "strength", "ex": "रोज़ की कसरत से ताक़त बढ़ती है।"},
+        {"w": "सहनशक्ति", "r": "sahanshakti", "m": "endurance", "ex": "दौड़ने से सहनशक्ति बढ़ती है।"},
+        {"w": "फुर्ती", "r": "furti", "m": "agility, quickness", "ex": "सुबह की कसरत से शरीर में फुर्ती आती है।"},
+        {"w": "पसीना", "r": "paseena", "m": "sweat", "ex": "पसीना बहाओगे तो सपने सच होंगे।"},
+        {"w": "अनुशासन", "r": "anushasan", "m": "discipline", "ex": "अनुशासन से ही मज़बूत शरीर बनता है।"}
+      ]
+    },
+    {
+      "theme": "Relationships",
+      "quote": {
+        "en": "Love is not only what you feel, it is what you show up with every day.",
+        "hi": "प्यार सिर्फ़ महसूस करने की चीज़ नहीं, रोज़ निभाने की चीज़ है।"
+      },
+      "english": [
+        {"w": "Empathy", "m": "Understanding how another person feels", "ex": "Empathy turns an argument into a conversation."},
+        {"w": "Loyalty", "m": "Staying faithful and supportive to someone", "ex": "True loyalty shows in hard times."},
+        {"w": "Trust", "m": "Firm belief that someone is honest and reliable", "ex": "Trust takes years to build and seconds to break."},
+        {"w": "Respect", "m": "Treating someone as valuable", "ex": "Respect is the base of every strong bond."},
+        {"w": "Compassion", "m": "Care and kindness for someone who is struggling", "ex": "A little compassion can change someone's whole day."}
+      ],
+      "hindi": [
+        {"w": "विश्वास", "r": "vishwas", "m": "trust", "ex": "रिश्ते विश्वास की नींव पर टिकते हैं।"},
+        {"w": "अपनापन", "r": "apnapan", "m": "feeling of belonging", "ex": "उसकी बातों में अपनापन झलकता है।"},
+        {"w": "सम्मान", "r": "samman", "m": "respect", "ex": "हर इंसान का सम्मान करना सीखो।"},
+        {"w": "स्नेह", "r": "sneh", "m": "affection", "ex": "माँ का स्नेह सबसे अनमोल होता है।"},
+        {"w": "समझदारी", "r": "samajhdari", "m": "understanding, maturity", "ex": "झगड़े के समय समझदारी से बात करो।"}
+      ]
+    },
+    {
+      "theme": "Study Mode",
+      "quote": {
+        "en": "Study today, so tomorrow you can choose your own path.",
+        "hi": "आज पढ़ो, ताकि कल अपना रास्ता खुद चुन सको।"
+      },
+      "english": [
+        {"w": "Focus", "m": "Giving all your attention to one thing", "ex": "One hour of deep focus beats five hours of distraction."},
+        {"w": "Diligent", "m": "Careful and hard-working", "ex": "A diligent student revises every day."},
+        {"w": "Knowledge", "m": "What you know through learning and experience", "ex": "Knowledge is the one asset nobody can take away."},
+        {"w": "Revise", "m": "To go over something again to remember it", "ex": "Revise today what you learned yesterday."},
+        {"w": "Mastery", "m": "Complete skill or deep knowledge of a subject", "ex": "Mastery comes from thousands of small efforts."}
+      ],
+      "hindi": [
+        {"w": "एकाग्रता", "r": "ekagrata", "m": "concentration", "ex": "एकाग्रता से पढ़ाई जल्दी याद होती है।"},
+        {"w": "परिश्रम", "r": "parishram", "m": "hard work", "ex": "परिश्रम का फल हमेशा मीठा होता है।"},
+        {"w": "ज्ञान", "r": "gyan", "m": "knowledge", "ex": "ज्ञान बाँटने से बढ़ता है।"},
+        {"w": "विद्या", "r": "vidya", "m": "learning, education", "ex": "विद्या सबसे बड़ा धन है।"},
+        {"w": "अध्ययन", "r": "adhyayan", "m": "study", "ex": "रोज़ का अध्ययन सफलता की कुंजी है।"}
+      ]
+    },
+    {
+      "theme": "Hard Work",
+      "quote": {
+        "en": "Dreams do not work unless you do.",
+        "hi": "सपने तब तक काम नहीं करते जब तक तुम काम नहीं करते।"
+      },
+      "english": [
+        {"w": "Grind", "m": "Steady, tiring work done day after day", "ex": "The grind in silence creates success in public."},
+        {"w": "Perseverance", "m": "Steady effort in spite of obstacles", "ex": "Perseverance turns failures into stepping stones."},
+        {"w": "Determination", "m": "A firm decision to achieve something", "ex": "With determination, even a slow start can win."},
+        {"w": "Commitment", "m": "A promise to give your time and effort", "ex": "Commitment means showing up when you are tired."},
+        {"w": "Sacrifice", "m": "Giving up something now for something better later", "ex": "Small sacrifices today build a big future."}
+      ],
+      "hindi": [
+        {"w": "मेहनत", "r": "mehnat", "m": "hard work", "ex": "मेहनत कभी बेकार नहीं जाती।"},
+        {"w": "दृढ़ता", "r": "dridhta", "m": "firmness, determination", "ex": "दृढ़ता से हर मुश्किल आसान हो जाती है।"},
+        {"w": "कर्म", "r": "karm", "m": "action, deed", "ex": "अच्छे कर्म ही इंसान की पहचान हैं।"},
+        {"w": "साहस", "r": "sahas", "m": "courage", "ex": "साहस वाले ही नई राह बनाते हैं।"},
+        {"w": "सब्र", "r": "sabr", "m": "patience", "ex": "सब्र का फल हमेशा मीठा होता है।"}
+      ]
+    },
+    {
+      "theme": "Sigma Mindset",
+      "quote": {
+        "en": "Do not chase the crowd. Build yourself so strong that opportunities find you.",
+        "hi": "भीड़ के पीछे मत भागो। खुद को इतना मज़बूत बनाओ कि मौके तुम्हें खोजें।"
+      },
+      "english": [
+        {"w": "Self-reliant", "m": "Able to depend on yourself", "ex": "A self-reliant person solves problems instead of waiting."},
+        {"w": "Composed", "m": "Calm and in control of yourself", "ex": "Stay composed when everyone else panics."},
+        {"w": "Resolute", "m": "Firm and unwavering in a decision", "ex": "Be resolute about your goals, flexible about your methods."},
+        {"w": "Stoic", "m": "Calm and patient in hardship", "ex": "A stoic mind turns obstacles into training."},
+        {"w": "Solitude", "m": "Being alone by choice, in a peaceful way", "ex": "Solitude is where great ideas and strong people grow."}
+      ],
+      "hindi": [
+        {"w": "आत्मनिर्भर", "r": "aatmanirbhar", "m": "self-reliant", "ex": "आत्मनिर्भर बनो, किसी के भरोसे मत रहो।"},
+        {"w": "आत्मविश्वास", "r": "aatmavishwas", "m": "self-confidence", "ex": "आत्मविश्वास से आधी जंग जीत ली जाती है।"},
+        {"w": "संयम", "r": "sanyam", "m": "self-control", "ex": "गुस्से में संयम रखना ताक़त की निशानी है।"},
+        {"w": "अटल", "r": "atal", "m": "unshakable", "ex": "उसका इरादा पहाड़ की तरह अटल है।"},
+        {"w": "स्वाभिमान", "r": "swabhiman", "m": "self-respect", "ex": "स्वाभिमान से जीना सबसे बड़ी दौलत है।"}
+      ]
+    },
+    {
+      "theme": "Lovable You",
+      "quote": {
+        "en": "Kindness costs nothing, yet it makes you the most valuable person in the room.",
+        "hi": "दयालुता कुछ नहीं माँगती, फिर भी वह तुम्हें सबसे कीमती इंसान बना देती है।"
+      },
+      "english": [
+        {"w": "Kindness", "m": "Being gentle, generous and caring", "ex": "Kindness is a language everyone understands."},
+        {"w": "Warmth", "m": "A friendly and caring nature", "ex": "Her warmth made everyone feel at home."},
+        {"w": "Cheerful", "m": "Noticeably happy and positive", "ex": "A cheerful smile can lift a heavy morning."},
+        {"w": "Genuine", "m": "Real and sincere, not pretending", "ex": "Genuine people are easy to trust."},
+        {"w": "Thoughtful", "m": "Caring about the needs and feelings of others", "ex": "A thoughtful message can make someone's day."}
+      ],
+      "hindi": [
+        {"w": "मुस्कान", "r": "muskaan", "m": "smile", "ex": "तुम्हारी मुस्कान सबका दिन बना देती है।"},
+        {"w": "दया", "r": "daya", "m": "kindness, mercy", "ex": "दया इंसानियत की पहचान है।"},
+        {"w": "मिठास", "r": "mithaas", "m": "sweetness", "ex": "उसकी बातों में अलग ही मिठास है।"},
+        {"w": "प्यार", "r": "pyaar", "m": "love", "ex": "प्यार बाँटने से और बढ़ता है।"},
+        {"w": "सहृदय", "r": "sahriday", "m": "kind-hearted", "ex": "वह बहुत सहृदय इंसान है।"}
+      ]
+    }
+  ],
+  "days": {}
+}

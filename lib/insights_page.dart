@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'extras.dart';
 import 'state.dart';
 import 'theme.dart';
 
@@ -95,6 +96,14 @@ class InsightsPage extends StatelessWidget {
                   ),
                 ],
               ),
+              const SizedBox(height: 22),
+              const SectionLabel('Mood this week'),
+              const SizedBox(height: 10),
+              MoodStrip(s: s),
+              const SizedBox(height: 22),
+              WeeklyRecapCard(s: s),
+              const SizedBox(height: 22),
+              BadgesGrid(s: s),
               const SizedBox(height: 16),
               SoftCard(
                 color: kPinkSoft,

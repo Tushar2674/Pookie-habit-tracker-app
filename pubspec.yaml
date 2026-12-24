@@ -1,7 +1,7 @@
 name: pookie_habits
 description: A cute personal habit tracker - sleep, water, steps, eye care and daily motivation.
 publish_to: "none"
-version: 0.2.0+2
+version: 0.3.0+3
 
 environment:
   sdk: ">=3.3.0 <4.0.0"
@@ -18,3 +18,5 @@ dependencies:
 
 flutter:
   uses-material-design: true
+  assets:
+    - assets/daily.json

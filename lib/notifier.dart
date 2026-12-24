@@ -168,6 +168,43 @@ class Notifier {
     } catch (_) {}
   }
 
+  /// Shows a reminder right now so you can see how it looks. [kind] is water, eye or bed.
+  static Future<void> testNow(AppState s, String kind) async {
+    String title;
+    String body;
+    NotificationDetails details;
+    if (kind == 'water') {
+      title = 'Hey ${s.name} 💧 water time!';
+      body = 'Drink a glass of water. Your body will thank you.';
+      details = _soft('water_v1', 'Water reminders', 'Reminds you to drink water');
+    } else if (kind == 'eye') {
+      title = 'Hey ${s.name}, working since long? 👀';
+      body = 'Rest your eyes now. Tap for a 2-3 minute eye break.';
+      details = _soft('eye_v1', 'Eye break reminders', 'Reminds you to rest your eyes');
+    } else {
+      title = 'Hey ${s.name}, wind-down time 🌙';
+      body = 'Put the screens away soon. Good sleep makes tomorrow better.';
+      details = _soft('bed_v1', 'Bedtime reminder', 'Reminds you to wind down before bed');
+    }
+    try {
+      await _p.show(id: 900, title: title, body: body, notificationDetails: details, payload: kind);
+    } catch (_) {}
+  }
+
+  /// Rings the real alarm (full screen, voice) after a few seconds. Lock your phone first.
+  static Future<void> testAlarmIn(AppState s, {int seconds = 10}) async {
+    await _sched(
+      id: snoozeId,
+      title: 'Good morning, ${s.name} ☀️',
+      body: 'Test alarm. Tap to start.',
+      at: tz.TZDateTime.now(tz.UTC).add(Duration(seconds: seconds)),
+      details: _alarmDetails(),
+      payload: 'wake',
+      daily: false,
+      mode: AndroidScheduleMode.alarmClock,
+    );
+  }
+
   /// Rebuilds every reminder from the current settings.
   static Future<void> rescheduleAll(AppState s) async {
     try {

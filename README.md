@@ -1,4 +1,4 @@
-# Pookie Habits (stage 2)
+# Pookie Habits (stage 3)
 
 Personal habit tracker for Android. Built with Flutter. All data stays on your phone. Free.
 
@@ -10,10 +10,16 @@ Personal habit tracker for Android. Built with Flutter. All data stays on your p
 - Guided 2.5 minute eye exercise (tap the Eyes tile or the eye reminder)
 - Step counter using the phone's step sensor
 
-Coming next: daily quote plus 5 words (English and Hindi), mood check-in, weekly recap, widget, badges.
+- Daily tab: quote plus 5 English and 5 Hindi words with meaning, example and a speaker button
+- Mood check-in and gratitude note, weekly recap, badges
+- Tap a water or bedtime reminder and the app speaks it; Test buttons in Settings
 
-## Updating from stage 1
-Upload and replace these in your GitHub repo: the whole `lib` folder, `pubspec.yaml`, the new `tool` folder, and replace the contents of `.github/workflows/build-apk.yml` with the new one.
+Daily content lives in `assets/daily.json`. Edit that file on GitHub and phones pick up the new words when online (no rebuild needed). Add a dated entry under "days" (for example "2026-12-25") to control a specific day.
+
+Not built yet: home-screen widget.
+
+## Updating from the previous stage
+Upload and replace these in your GitHub repo: the whole `lib` folder, `pubspec.yaml`, the `tool` folder and the new `assets` folder.
 
 ## Get the APK for free (no setup on your PC)
 1. Create a free GitHub account and a new empty repository (private is fine).

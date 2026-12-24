@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'content.dart';
 import 'dot_arc.dart';
 import 'eye_page.dart';
+import 'extras.dart';
 import 'settings_page.dart';
 import 'state.dart';
 import 'theme.dart';
@@ -133,6 +134,8 @@ class HomePage extends StatelessWidget {
                     .push(MaterialPageRoute<void>(builder: (_) => EyePage(s: s))),
               ),
               const SizedBox(height: 22),
+              MoodCard(s: s),
+              const SizedBox(height: 16),
               SoftCard(
                 color: kPinkSoft,
                 child: Column(
@@ -143,6 +146,11 @@ class HomePage extends StatelessWidget {
                     Text(q[0], style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
                     const SizedBox(height: 8),
                     Text(q[1], style: const TextStyle(fontSize: 15, color: kMuted)),
+                    const SizedBox(height: 6),
+                    TextButton(
+                      onPressed: () => goTo(3),
+                      child: const Text('See today\'s 5 words →'),
+                    ),
                   ],
                 ),
               ),

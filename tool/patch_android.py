@@ -23,6 +23,7 @@ if not manifest.exists():
 m = manifest.read_text(encoding="utf-8")
 
 permissions = [
+    '<uses-permission android:name="android.permission.INTERNET"/>',
     '<uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>',
     '<uses-permission android:name="android.permission.USE_EXACT_ALARM"/>',
     '<uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" android:maxSdkVersion="32"/>',
