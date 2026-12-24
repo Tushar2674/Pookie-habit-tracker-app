@@ -1,15 +1,19 @@
-# Pookie Habits (stage 1)
+# Pookie Habits (stage 2)
 
 Personal habit tracker for Android. Built with Flutter. All data stays on your phone. Free.
 
-## Stage 1 includes
-- Cute dashboard with the dot-arc "goals reached today" ring, streak flame, quote preview
-- Water tracker (glasses, ml, 7-day chart)
-- Sleep tracker (bedtime, wake time, quality faces, recent nights)
-- Insights (current and best streak, weekly chart, averages)
-- Settings (your name, water / step / sleep goals)
+## What it does now
+- Cute dashboard: dot-arc "goals reached today" ring, streak flame, quote, tiles for water / sleep / steps / eyes
+- Water, sleep and insights tabs
+- Voice wake-up alarm: "Hey <name>, good morning..." then the quote in English and Hindi (phone's built-in voice, free)
+- Water reminders, eye-break reminders and a bedtime wind-down reminder (all adjustable in Settings)
+- Guided 2.5 minute eye exercise (tap the Eyes tile or the eye reminder)
+- Step counter using the phone's step sensor
 
-Coming next: voice alarm, water and eye reminders, eye exercise, step counter, daily quote and words.
+Coming next: daily quote plus 5 words (English and Hindi), mood check-in, weekly recap, widget, badges.
+
+## Updating from stage 1
+Upload and replace these in your GitHub repo: the whole `lib` folder, `pubspec.yaml`, the new `tool` folder, and replace the contents of `.github/workflows/build-apk.yml` with the new one.
 
 ## Get the APK for free (no setup on your PC)
 1. Create a free GitHub account and a new empty repository (private is fine).

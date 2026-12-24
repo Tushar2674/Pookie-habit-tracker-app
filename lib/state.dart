@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
@@ -40,18 +41,49 @@ class SleepEntry {
 
 /// All app data lives on the phone (SharedPreferences, one JSON blob).
 class AppState extends ChangeNotifier {
+  // profile + goals
   String name = 'Tushar';
   int waterGoal = 8; // glasses
   int stepGoal = 10000;
   double sleepGoalHours = 8;
+  int eyeGoal = 4; // eye breaks per day
   int bedMin = 23 * 60;
   int wakeMin = 6 * 60;
 
+  // wake-up alarm
+  bool alarmOn = false;
+  int alarmMin = 6 * 60;
+
+  // reminders
+  bool waterOn = true;
+  int waterStart = 9 * 60;
+  int waterEnd = 21 * 60;
+  int waterEvery = 120;
+
+  bool eyeOn = true;
+  int eyeStart = 10 * 60;
+  int eyeEnd = 18 * 60;
+  int eyeEvery = 60;
+  bool voiceGuide = true;
+
+  bool bedOn = true;
+  int bedLead = 30; // minutes before bedtime
+
+  bool stepsOn = true;
+  bool askedPerms = false;
+
+  // step counter bookkeeping
+  int stepsLastTotal = -1;
+  String stepsLastDate = '';
+
+  // logs
   final Map<String, int> water = {};
   final Map<String, int> steps = {};
+  final Map<String, int> eyeBreaks = {};
   final Map<String, SleepEntry> sleep = {};
 
   SharedPreferences? _prefs;
+  Timer? _saveTimer;
 
   Future<void> load() async {
     final p = await SharedPreferences.getInstance();
@@ -60,14 +92,35 @@ class AppState extends ChangeNotifier {
     if (raw != null) {
       try {
         final m = jsonDecode(raw) as Map<String, dynamic>;
+        int i(String k, int d) => (m[k] as num?)?.toInt() ?? d;
+        bool b(String k, bool d) => (m[k] as bool?) ?? d;
         name = (m['name'] as String?) ?? name;
-        waterGoal = (m['waterGoal'] as num?)?.toInt() ?? waterGoal;
-        stepGoal = (m['stepGoal'] as num?)?.toInt() ?? stepGoal;
+        waterGoal = i('waterGoal', waterGoal);
+        stepGoal = i('stepGoal', stepGoal);
         sleepGoalHours = (m['sleepGoal'] as num?)?.toDouble() ?? sleepGoalHours;
-        bedMin = (m['bedMin'] as num?)?.toInt() ?? bedMin;
-        wakeMin = (m['wakeMin'] as num?)?.toInt() ?? wakeMin;
+        eyeGoal = i('eyeGoal', eyeGoal);
+        bedMin = i('bedMin', bedMin);
+        wakeMin = i('wakeMin', wakeMin);
+        alarmOn = b('alarmOn', alarmOn);
+        alarmMin = i('alarmMin', alarmMin);
+        waterOn = b('waterOn', waterOn);
+        waterStart = i('waterStart', waterStart);
+        waterEnd = i('waterEnd', waterEnd);
+        waterEvery = i('waterEvery', waterEvery);
+        eyeOn = b('eyeOn', eyeOn);
+        eyeStart = i('eyeStart', eyeStart);
+        eyeEnd = i('eyeEnd', eyeEnd);
+        eyeEvery = i('eyeEvery', eyeEvery);
+        voiceGuide = b('voiceGuide', voiceGuide);
+        bedOn = b('bedOn', bedOn);
+        bedLead = i('bedLead', bedLead);
+        stepsOn = b('stepsOn', stepsOn);
+        askedPerms = b('askedPerms', askedPerms);
+        stepsLastTotal = i('stepsLastTotal', stepsLastTotal);
+        stepsLastDate = (m['stepsLastDate'] as String?) ?? stepsLastDate;
         (m['water'] as Map?)?.forEach((k, v) => water[k as String] = (v as num).toInt());
         (m['steps'] as Map?)?.forEach((k, v) => steps[k as String] = (v as num).toInt());
+        (m['eyeBreaks'] as Map?)?.forEach((k, v) => eyeBreaks[k as String] = (v as num).toInt());
         (m['sleep'] as Map?)?.forEach(
             (k, v) => sleep[k as String] = SleepEntry.fromJson(Map<String, dynamic>.from(v as Map)));
       } catch (_) {
@@ -87,45 +140,90 @@ class AppState extends ChangeNotifier {
         'waterGoal': waterGoal,
         'stepGoal': stepGoal,
         'sleepGoal': sleepGoalHours,
+        'eyeGoal': eyeGoal,
         'bedMin': bedMin,
         'wakeMin': wakeMin,
+        'alarmOn': alarmOn,
+        'alarmMin': alarmMin,
+        'waterOn': waterOn,
+        'waterStart': waterStart,
+        'waterEnd': waterEnd,
+        'waterEvery': waterEvery,
+        'eyeOn': eyeOn,
+        'eyeStart': eyeStart,
+        'eyeEnd': eyeEnd,
+        'eyeEvery': eyeEvery,
+        'voiceGuide': voiceGuide,
+        'bedOn': bedOn,
+        'bedLead': bedLead,
+        'stepsOn': stepsOn,
+        'askedPerms': askedPerms,
+        'stepsLastTotal': stepsLastTotal,
+        'stepsLastDate': stepsLastDate,
         'water': water,
         'steps': steps,
+        'eyeBreaks': eyeBreaks,
         'sleep': sleep.map((k, v) => MapEntry(k, v.toJson())),
       }),
     );
+  }
+
+  /// Run any change, then save and refresh the UI.
+  void change(VoidCallback f) {
+    f();
+    _save();
+    notifyListeners();
   }
 
   // ---- changes ----
   void addWater(int delta) {
     final k = dateKey(today());
     final next = (water[k] ?? 0) + delta;
-    water[k] = next < 0 ? 0 : next;
-    _save();
-    notifyListeners();
+    change(() => water[k] = next < 0 ? 0 : next);
+  }
+
+  void addEyeBreak() {
+    final k = dateKey(today());
+    change(() => eyeBreaks[k] = (eyeBreaks[k] ?? 0) + 1);
   }
 
   void setSleep(String key, SleepEntry e) {
-    sleep[key] = e;
-    bedMin = e.bedMin;
-    wakeMin = e.wakeMin;
-    _save();
-    notifyListeners();
-  }
-
-  void setSteps(String key, int count) {
-    steps[key] = count;
-    _save();
-    notifyListeners();
+    change(() {
+      sleep[key] = e;
+      bedMin = e.bedMin;
+      wakeMin = e.wakeMin;
+    });
   }
 
   void updateSettings({String? name, int? waterGoal, int? stepGoal, double? sleepGoalHours}) {
-    if (name != null && name.trim().isNotEmpty) this.name = name.trim();
-    if (waterGoal != null) this.waterGoal = waterGoal;
-    if (stepGoal != null) this.stepGoal = stepGoal;
-    if (sleepGoalHours != null) this.sleepGoalHours = sleepGoalHours;
-    _save();
+    change(() {
+      if (name != null && name.trim().isNotEmpty) this.name = name.trim();
+      if (waterGoal != null) this.waterGoal = waterGoal;
+      if (stepGoal != null) this.stepGoal = stepGoal;
+      if (sleepGoalHours != null) this.sleepGoalHours = sleepGoalHours;
+    });
+  }
+
+  /// Called with the phone's total step count since boot.
+  /// Steps are added to today from the first reading of the day onward.
+  void onStepTotal(int total) {
+    final k = dateKey(today());
+    if (stepsLastTotal < 0 || stepsLastDate != k) {
+      stepsLastTotal = total;
+      stepsLastDate = k;
+      steps.putIfAbsent(k, () => 0);
+    } else {
+      var d = total - stepsLastTotal;
+      if (d < 0) d = total; // phone was restarted
+      if (d > 0) steps[k] = (steps[k] ?? 0) + d;
+      stepsLastTotal = total;
+    }
     notifyListeners();
+    // save at most every few seconds while walking
+    _saveTimer ??= Timer(const Duration(seconds: 5), () {
+      _saveTimer = null;
+      _save();
+    });
   }
 
   // ---- progress ----
@@ -139,10 +237,13 @@ class AppState extends ChangeNotifier {
 
   double stepsP(String k) => ((steps[k] ?? 0) / stepGoal).clamp(0.0, 1.0);
 
-  /// Goals reached for a day, 0..100 (average of water, sleep and steps).
-  int percent(String k) => ((waterP(k) + sleepP(k) + stepsP(k)) / 3 * 100).round();
+  double eyeP(String k) => ((eyeBreaks[k] ?? 0) / eyeGoal).clamp(0.0, 1.0);
 
-  bool active(String k) => (water[k] ?? 0) > 0 || sleep.containsKey(k) || (steps[k] ?? 0) > 0;
+  /// Goals reached for a day, 0..100 (average of water, sleep, steps and eye breaks).
+  int percent(String k) => ((waterP(k) + sleepP(k) + stepsP(k) + eyeP(k)) / 4 * 100).round();
+
+  bool active(String k) =>
+      (water[k] ?? 0) > 0 || sleep.containsKey(k) || (steps[k] ?? 0) > 0 || (eyeBreaks[k] ?? 0) > 0;
 
   int get streak {
     var d = today();
@@ -159,6 +260,7 @@ class AppState extends ChangeNotifier {
         ...water.keys.where((k) => (water[k] ?? 0) > 0),
         ...sleep.keys,
         ...steps.keys.where((k) => (steps[k] ?? 0) > 0),
+        ...eyeBreaks.keys.where((k) => (eyeBreaks[k] ?? 0) > 0),
       };
 
   int get totalActiveDays => _activeKeys.length;

@@ -1,20 +1,11 @@
 import 'package:flutter/material.dart';
 
+import 'content.dart';
 import 'dot_arc.dart';
+import 'eye_page.dart';
+import 'settings_page.dart';
 import 'state.dart';
 import 'theme.dart';
-
-// A small built-in preview of the daily quote card. Stage 3 replaces this with
-// the full daily quote + 5 words (English and Hindi).
-const _quotes = <List<String>>[
-  ['Small steps every day build a big life.', 'छोटे-छोटे कदम रोज़ मिलकर बड़ी ज़िंदगी बनाते हैं।'],
-  ['Discipline is a gift you give your future self.', 'अनुशासन वह तोहफ़ा है जो तुम अपने भविष्य को देते हो।'],
-  ['Start now. Perfect can wait.', 'अभी शुरू करो, परफ़ेक्ट बाद में देख लेना।'],
-  ['Be consistent, not perfect.', 'परफ़ेक्ट नहीं, निरंतर बनो।'],
-  ['Your habits are quietly writing your story.', 'तुम्हारी आदतें चुपचाप तुम्हारी कहानी लिख रही हैं।'],
-  ['Rest well, then rise stronger.', 'अच्छे से आराम करो, फिर और मज़बूत होकर उठो।'],
-  ['Today is a fresh page. Make it count.', 'आज एक नया पन्ना है, इसे यादगार बनाओ।'],
-];
 
 class HomePage extends StatelessWidget {
   final AppState s;
@@ -38,7 +29,7 @@ class HomePage extends StatelessWidget {
         final key = dateKey(now);
         final pct = s.percent(key);
         final yPct = s.percent(dateKey(addDays(now, -1)));
-        final q = _quotes[now.weekday - 1];
+        final q = todaysQuote();
         final sleepEntry = s.sleep[key];
 
         return SafeArea(
@@ -71,7 +62,8 @@ class HomePage extends StatelessWidget {
                     child: Text('🔥 ${s.streak}', style: const TextStyle(fontWeight: FontWeight.w800)),
                   ),
                   IconButton(
-                    onPressed: () => showSettingsSheet(context, s),
+                    onPressed: () => Navigator.of(context)
+                        .push(MaterialPageRoute<void>(builder: (_) => SettingsPage(s: s))),
                     icon: const Icon(Icons.tune_rounded, color: kMuted),
                   ),
                 ],
@@ -128,6 +120,17 @@ class HomePage extends StatelessWidget {
                 color: kGreen,
                 track: kGreenSoft,
                 onTap: () {},
+              ),
+              const SizedBox(height: 12),
+              _Tile(
+                icon: '👀',
+                title: 'Eyes',
+                value: '${s.eyeBreaks[key] ?? 0} / ${s.eyeGoal} breaks',
+                progress: s.eyeP(key),
+                color: kPink,
+                track: kPinkSoft,
+                onTap: () => Navigator.of(context)
+                    .push(MaterialPageRoute<void>(builder: (_) => EyePage(s: s))),
               ),
               const SizedBox(height: 22),
               SoftCard(
@@ -208,88 +211,4 @@ class _Tile extends StatelessWidget {
       ),
     );
   }
-}
-
-/// Settings: name (used in greetings and the alarm voice) and daily goals.
-Future<void> showSettingsSheet(BuildContext context, AppState s) async {
-  final nameCtrl = TextEditingController(text: s.name);
-  var water = s.waterGoal.toDouble();
-  var steps = s.stepGoal.toDouble();
-  var sleep = s.sleepGoalHours;
-
-  await showModalBottomSheet<void>(
-    context: context,
-    isScrollControlled: true,
-    backgroundColor: Colors.white,
-    shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(28))),
-    builder: (ctx) {
-      return StatefulBuilder(
-        builder: (ctx, setSheet) {
-          return Padding(
-            padding: EdgeInsets.fromLTRB(22, 22, 22, 22 + MediaQuery.of(ctx).viewInsets.bottom),
-            child: SingleChildScrollView(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Text('Your settings 🌸', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800)),
-                  const SizedBox(height: 16),
-                  TextField(
-                    controller: nameCtrl,
-                    decoration: const InputDecoration(
-                      labelText: 'Your name (used in greetings)',
-                      border: OutlineInputBorder(borderRadius: BorderRadius.all(Radius.circular(16))),
-                    ),
-                  ),
-                  const SizedBox(height: 16),
-                  Text('Water goal: ${water.round()} glasses', style: const TextStyle(fontWeight: FontWeight.w700)),
-                  Slider(
-                    value: water,
-                    min: 4,
-                    max: 16,
-                    divisions: 12,
-                    onChanged: (v) => setSheet(() => water = v),
-                  ),
-                  Text('Step goal: ${steps.round()}', style: const TextStyle(fontWeight: FontWeight.w700)),
-                  Slider(
-                    value: steps,
-                    min: 4000,
-                    max: 20000,
-                    divisions: 16,
-                    onChanged: (v) => setSheet(() => steps = v),
-                  ),
-                  Text('Sleep goal: ${sleep.toStringAsFixed(1)} hours',
-                      style: const TextStyle(fontWeight: FontWeight.w700)),
-                  Slider(
-                    value: sleep,
-                    min: 5,
-                    max: 10,
-                    divisions: 10,
-                    onChanged: (v) => setSheet(() => sleep = v),
-                  ),
-                  const SizedBox(height: 8),
-                  SizedBox(
-                    width: double.infinity,
-                    child: FilledButton(
-                      onPressed: () {
-                        s.updateSettings(
-                          name: nameCtrl.text,
-                          waterGoal: water.round(),
-                          stepGoal: steps.round(),
-                          sleepGoalHours: sleep,
-                        );
-                        Navigator.pop(ctx);
-                      },
-                      child: const Text('Save'),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          );
-        },
-      );
-    },
-  );
-  nameCtrl.dispose();
 }
