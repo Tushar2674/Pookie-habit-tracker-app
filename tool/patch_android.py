@@ -100,6 +100,10 @@ if kts.exists():
     )
     if n == 0:
         print("note: release block not found, leaving minify settings alone")
+    # some plugins (permission_handler) need a newer compile SDK than Flutter's default
+    g, n = re.subn(r"compileSdk(?:Version)?\s*=\s*[^\n]+", "compileSdk = 37", g, count=1)
+    if n == 0:
+        fail("compileSdk line not found in build.gradle.kts")
     kts.write_text(g, encoding="utf-8")
     print("build.gradle.kts patched")
 elif groovy.exists():
@@ -123,6 +127,9 @@ elif groovy.exists():
         g,
         count=1,
     )
+    g, n = re.subn(r"compileSdk(?:Version)?\s*=?\s*[^\n]+", "compileSdk = 37", g, count=1)
+    if n == 0:
+        fail("compileSdk line not found in build.gradle")
     groovy.write_text(g, encoding="utf-8")
     print("build.gradle patched")
 else:
